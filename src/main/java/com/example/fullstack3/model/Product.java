@@ -1,57 +1,43 @@
 package com.example.fullstack3.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
 
 @Entity
+@Table(name = "products")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class Product {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String name;
-    private int quantity;
-    private double price;
 
-    public Product() {}
+    @Column(nullable = false, unique = true)
+    private String sku; // Identificador comercial único (Stock Keeping Unit)
 
-    public Product(String name, int quantity, double price) {
-        this.name = name;
-        this.quantity = quantity;
-        this.price = price;
-    }
+    @Column(nullable = false)
+    private String nombre;
 
-    public Long getId() {
-        return id;
-    }
+    private Double precio;
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    private Integer stock;
 
-    public String getName() {
-        return name;
-    }
+    @Column(name = "warehouse_id")
+    private Long warehouseId; // ID de la bodega física para sincronización
 
-    public void setName(String name) {
-        this.name = name;
-    }
+    private String providerId; // Identificador del proveedor para trazabilidad ética
 
-    public int getQuantity() {
-        return quantity;
-    }
-
-    public void setQuantity(int quantity) {
-        this.quantity = quantity;
-    }
-
-    public double getPrice() {
-        return price;
-    }
-
-    public void setPrice(double price) {
-        this.price = price;
+    // Constructor para inicialización rápida de datos de prueba
+    public Product(String sku, String nombre, Double precio, Integer stock, Long warehouseId, String providerId) {
+        this.sku = sku;
+        this.nombre = nombre;
+        this.precio = precio;
+        this.stock = stock;
+        this.warehouseId = warehouseId;
+        this.providerId = providerId;
     }
 }
