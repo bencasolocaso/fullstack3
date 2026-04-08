@@ -10,14 +10,14 @@ import lombok.AllArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class Product {
+public class ProductModel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false, unique = true)
-    private String sku; // Identificador comercial único (Stock Keeping Unit)
+    private String sku;
 
     @Column(nullable = false)
     private String nombre;
@@ -27,12 +27,11 @@ public class Product {
     private Integer stock;
 
     @Column(name = "warehouse_id")
-    private Long warehouseId; // ID de la bodega física para sincronización
+    private Long warehouseId;
 
-    private String providerId; // Identificador del proveedor para trazabilidad ética
+    private String providerId;
 
-    // Constructor para inicialización rápida de datos de prueba
-    public Product(String sku, String nombre, Double precio, Integer stock, Long warehouseId, String providerId) {
+    public ProductModel(String sku, String nombre, Double precio, Integer stock, Long warehouseId, String providerId) {
         this.sku = sku;
         this.nombre = nombre;
         this.precio = precio;
@@ -40,4 +39,5 @@ public class Product {
         this.warehouseId = warehouseId;
         this.providerId = providerId;
     }
+
 }
